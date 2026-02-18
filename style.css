@@ -1,0 +1,193 @@
+/* --- 1. GLOBAL & BG CHANGE --- */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f3ebf6; /* Desktop BG */
+    transition: background-color 0.5s ease;
+}
+
+/* --- 2. UNIQUE PROFILE PIC (Blob Shape) --- */
+.profile-wrapper {
+    width: 180px;
+    height: 180px;
+    background: #8f2fd3;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: morphing 6s infinite alternate;
+}
+
+.profile-pic {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    border: 4px solid white;
+}
+
+/* --- 3. LIGHTNING EFFECT (The "Glow" neenga kettadhu) --- */
+.lightning-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(143, 47, 211, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none; /* Link underline remove panna */
+    color: inherit;
+}
+
+.lightning-box:hover {
+    transform: translateY(-8px) scale(1.02);
+    /* Lightning/Neon Glow effect */
+    box-shadow: 0 0 25px 8px rgba(143, 47, 211, 0.6);
+    border-color: #8f2fd3;
+    z-index: 10;
+}
+
+/* --- 4. NAVIGATION & HEADER --- */
+.main-header {
+    background-color: #000000;
+    color: white;
+    padding: 3rem 10%;
+}
+
+.header-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 20px 0 0 0;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: #8f2fd3; }
+
+/* --- 5. GRID LAYOUT --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.full-width { grid-column: 1 / -1; }
+
+.project-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.view-text {
+    margin-top: auto;
+    color: #8f2fd3;
+    font-weight: bold;
+    padding-top: 10px;
+}
+/* --- FOOTER (Header Maadhiriye Dark Theme) --- */
+.main-footer {
+    background-color: #0f0f0f; /* Header-oda adhe black color */
+    color: white;
+    padding: 4rem 10% 2rem 10%;
+    margin-top: 60px; /* Main content-la irundhu gap */
+    border-top: 2px solid #8f2fd3; /* Purple accent line */
+    text-align: center;
+}
+
+.footer-title {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.contact-item {
+    font-size: 1.1rem;
+}
+
+.label {
+    color: #888;
+    margin-right: 10px;
+}
+
+/* Footer Link Hover Effects */
+.footer-link {
+    color: #8f2fd3; /* Purple color */
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer-link:hover {
+    color: white;
+    /* Lightning glow effect links-layum varum */
+    text-shadow: 0 0 10px #8f2fd3, 0 0 20px #8f2fd3;
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid #222;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Mobile View stacking update */
+@media (max-width: 768px) {
+    .main-footer {
+        padding: 3rem 5% 1.5rem 5%;
+    }
+    
+    .footer-title {
+        font-size: 1.8rem;
+    }
+}
+/* --- 6. MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    body { background-color: #050505; } /* Mobile BG Change */
+
+    .nav-links {
+        flex-direction: column; /* Stacks nav vertically */
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+/* Animation for the blob */
+@keyframes morphing {
+    0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    100% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+}
